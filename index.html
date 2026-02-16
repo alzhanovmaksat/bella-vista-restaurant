@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Vista — Authentic Italian Restaurant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a96e;
+            --gold-light: #e4d5b7;
+            --dark: #1a1109;
+            --dark-warm: #2c1e10;
+            --cream: #f7f3ed;
+            --cream-dark: #ebe4d8;
+            --wine: #6b2d3e;
+            --wine-light: #8a3a50;
+            --text: #3d3429;
+            --text-light: #7a7062;
+            --white: #fffcf7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        header.scrolled {
+            background: rgba(26, 17, 9, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0.8rem 0;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 0.55rem;
+            letter-spacing: 6px;
+            color: var(--gold-light);
+            font-family: 'Raleway', sans-serif;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: var(--dark);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(107, 45, 62, 0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(201, 169, 110, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(44, 30, 16, 0.8) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.04;
+            background-image:
+                repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%),
+                repeating-linear-gradient(-45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+            background-size: 60px 60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-tagline {
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s 0.3s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            color: var(--white);
+            line-height: 1.05;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s 0.5s forwards;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.6);
+            font-style: italic;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s 0.7s forwards;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 2.5rem;
+            opacity: 0;
+            animation: fadeUp 1s 0.6s forwards;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s 0.9s forwards;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 14px 36px;
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 169, 110, 0.3);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            border: 1px solid rgba(201, 169, 110, 0.5);
+            color: var(--gold);
+            padding: 14px 36px;
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: all 0.4s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(201, 169, 110, 0.1);
+            border-color: var(--gold);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: fadeUp 1s 1.2s forwards;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s infinite;
+        }
+
+        /* ========== SECTION STYLING ========== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--dark-warm);
+            line-height: 1.2;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--wine);
+        }
+
+        .section-line {
+            width: 50px;
+            height: 1px;
+            background: var(--gold);
+            margin: 1.5rem auto 0;
+        }
+
+        /* ========== ABOUT ========== */
+        .about {
+            padding: 7rem 2rem;
+            background: var(--white);
+        }
+
+        .about-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, var(--cream-dark), var(--cream));
+            border-radius: 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-img-main::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 30% 70%, rgba(107, 45, 62, 0.15), transparent 60%),
+                radial-gradient(circle at 70% 30%, rgba(201, 169, 110, 0.2), transparent 50%);
+        }
+
+        .about-img-main .placeholder-content {
+            text-align: center;
+            color: var(--text-light);
+            z-index: 1;
+        }
+
+        .placeholder-content svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 0.75rem;
+            opacity: 0.4;
+        }
+
+        .placeholder-content p {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .about-accent {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 180px;
+            height: 180px;
+            border: 1px solid var(--gold);
+            opacity: 0.3;
+        }
+
+        .about-text .section-label { text-align: left; }
+        .about-text .section-title { text-align: left; }
+
+        .about-description {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-top: 1.5rem;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid var(--cream-dark);
+        }
+
+        .stat-item strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--dark-warm);
+        }
+
+        .stat-item span {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        /* ========== FEATURED ========== */
+        .featured {
+            padding: 7rem 2rem;
+            background: var(--cream);
+        }
+
+        .featured-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .featured-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.5s;
+        }
+
+        .featured-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .featured-card:hover::before { transform: scaleX(1); }
+
+        .featured-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--dark-warm);
+        }
+
+        .featured-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* ========== MENU ========== */
+        .menu {
+            padding: 7rem 2rem;
+            background: var(--dark);
+            color: var(--white);
+            position: relative;
+        }
+
+        .menu::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image:
+                repeating-linear-gradient(0deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 80px),
+                repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 80px);
+        }
+
+        .menu .section-title { color: var(--white); }
+        .menu .section-title em { color: var(--gold); }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3.5rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            background: none;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            color: rgba(255,255,255,0.6);
+            padding: 10px 28px;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-tab:hover, .menu-tab.active {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        .menu-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .menu-category { display: none; }
+        .menu-category.active { display: block; }
+
+        .menu-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            align-items: start;
+        }
+
+        .menu-item:last-child { border-bottom: none; }
+
+        .item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+
+        .item-desc {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+            font-style: italic;
+        }
+
+        .item-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--gold);
+            white-space: nowrap;
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials {
+            padding: 7rem 2rem;
+            background: var(--white);
+        }
+
+        .testimonial-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .testimonial-card {
+            padding: 2.5rem;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '\201C';
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        .testimonial-stars {
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ========== RESERVATION ========== */
+        .reservation {
+            padding: 7rem 2rem;
+            background: linear-gradient(135deg, var(--dark-warm), var(--dark));
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reservation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.08), transparent 70%);
+        }
+
+        .reservation .section-title { color: var(--white); }
+
+        .reservation-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .reservation-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+        }
+
+        .reservation-info h3:first-child { margin-top: 0; }
+
+        .reservation-info p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.3rem 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .hours-grid .day {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        .hours-grid .time {
+            color: var(--gold-light);
+            font-size: 0.9rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--white);
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .contact-form select option { background: var(--dark); color: var(--white); }
+
+        .form-submit {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 16px 40px;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s;
+            width: fit-content;
+        }
+
+        .form-submit:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 169, 110, 0.3);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0f0a05;
+            color: rgba(255,255,255,0.4);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .footer-brand .logo { margin-bottom: 1rem; }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col a {
+            display: block;
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover { color: var(--gold); }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+        }
+
+        .footer-bottom a {
+            color: rgba(255,255,255,0.3);
+            text-decoration: none;
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                inset: 0;
+                background: rgba(26, 17, 9, 0.98);
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                z-index: 1000;
+            }
+
+            .nav-links.active a { font-size: 1.1rem; letter-spacing: 4px; }
+
+            .about-grid,
+            .testimonial-grid,
+            .reservation-grid,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .about-stats { gap: 2rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero-cta { flex-direction: column; align-items: center; }
+            .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <div class="logo">Bella Vista<span>Italian Restaurant</span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Story</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#reservation">Reserve</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-content">
+            <p class="hero-tagline">Est. 1995 &mdash; New York City</p>
+            <h1 class="hero-title">Where Every Meal<br>Becomes a <em>Memory</em></h1>
+            <div class="hero-divider"></div>
+            <p class="hero-subtitle">Authentic Italian cuisine crafted with generations of tradition</p>
+            <div class="hero-cta">
+                <a href="#reservation" class="btn-primary">Reserve a Table</a>
+                <a href="#menu" class="btn-outline">View Menu</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <div class="about-grid">
+            <div class="about-visual reveal">
+                <div class="about-img-main">
+                    <div class="placeholder-content">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                        <p>Restaurant Photo</p>
+                    </div>
+                </div>
+                <div class="about-accent"></div>
+            </div>
+            <div class="about-text reveal reveal-delay-1">
+                <p class="section-label">Our Story</p>
+                <h2 class="section-title">A Taste of Italy in<br>the Heart of <em>New York</em></h2>
+                <p class="about-description">
+                    Welcome to Bella Vista, where traditional Italian flavors meet modern dining excellence. Our family-owned restaurant has been serving the community for over 25 years, bringing generations of Italian cooking traditions to every dish.
+                    <br><br>
+                    Head Chef Marco Rossi uses only the finest imported ingredients and time-honored family recipes to create an unforgettable dining experience — from our handmade pasta to our wood-fired pizzas, every meal is prepared with passion.
+                </p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <strong>25+</strong>
+                        <span>Years of Service</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>40+</strong>
+                        <span>Menu Selections</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>4.8</strong>
+                        <span>Star Rating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="featured">
+        <div class="section-header reveal">
+            <p class="section-label">Why Bella Vista</p>
+            <h2 class="section-title">The <em>Bella Vista</em> Experience</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="featured-grid">
+            <div class="featured-card reveal reveal-delay-1">
+                <div class="featured-icon">🍝</div>
+                <h3>Handmade Daily</h3>
+                <p>Every pasta is made fresh each morning using traditional Italian techniques and imported semolina flour.</p>
+            </div>
+            <div class="featured-card reveal reveal-delay-2">
+                <div class="featured-icon">🔥</div>
+                <h3>Wood-Fired Oven</h3>
+                <p>Our imported Neapolitan oven reaches 900°F, creating the perfect crispy, charred crust on every pizza.</p>
+            </div>
+            <div class="featured-card reveal reveal-delay-3">
+                <div class="featured-icon">🍷</div>
+                <h3>Curated Wine List</h3>
+                <p>Over 60 Italian wines hand-selected by our sommelier to perfectly complement each dish on the menu.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="menu">
+        <div class="section-header reveal">
+            <p class="section-label">Culinary Excellence</p>
+            <h2 class="section-title">Our <em>Menu</em></h2>
+            <div class="section-line" style="background: var(--gold);"></div>
+        </div>
+        <div class="menu-container">
+            <div class="menu-tabs reveal">
+                <button class="menu-tab active" data-tab="appetizers">Appetizers</button>
+                <button class="menu-tab" data-tab="pasta">Pasta</button>
+                <button class="menu-tab" data-tab="pizza">Pizza</button>
+                <button class="menu-tab" data-tab="desserts">Desserts</button>
+            </div>
+
+            <div class="menu-category active" id="appetizers">
+                <div class="menu-item reveal"><div><div class="item-name">Bruschetta alla Tomato</div><div class="item-desc">Fresh tomatoes, basil, garlic on toasted ciabatta</div></div><div class="item-price">$8.95</div></div>
+                <div class="menu-item reveal reveal-delay-1"><div><div class="item-name">Antipasto Platter</div><div class="item-desc">Italian meats, aged cheeses, marinated olives, and grilled vegetables</div></div><div class="item-price">$16.95</div></div>
+                <div class="menu-item reveal reveal-delay-2"><div><div class="item-name">Calamari Fritti</div><div class="item-desc">Crispy fried squid with house marinara and lemon aioli</div></div><div class="item-price">$12.95</div></div>
+                <div class="menu-item reveal reveal-delay-3"><div><div class="item-name">Burrata Caprese</div><div class="item-desc">Creamy burrata, heirloom tomatoes, basil, aged balsamic</div></div><div class="item-price">$14.95</div></div>
+            </div>
+
+            <div class="menu-category" id="pasta">
+                <div class="menu-item reveal"><div><div class="item-name">Spaghetti Carbonara</div><div class="item-desc">Guanciale, farm eggs, pecorino romano, black pepper</div></div><div class="item-price">$18.95</div></div>
+                <div class="menu-item reveal reveal-delay-1"><div><div class="item-name">Fettuccine Alfredo</div><div class="item-desc">Creamy parmigiano sauce with fresh herbs and nutmeg</div></div><div class="item-price">$16.95</div></div>
+                <div class="menu-item reveal reveal-delay-2"><div><div class="item-name">Lasagna della Casa</div><div class="item-desc">Layers of handmade pasta, slow-cooked bolognese, and béchamel</div></div><div class="item-price">$22.95</div></div>
+                <div class="menu-item reveal reveal-delay-3"><div><div class="item-name">Pappardelle al Cinghiale</div><div class="item-desc">Wide ribbons of pasta with braised wild boar ragù</div></div><div class="item-price">$24.95</div></div>
+            </div>
+
+            <div class="menu-category" id="pizza">
+                <div class="menu-item reveal"><div><div class="item-name">Margherita D.O.P.</div><div class="item-desc">San Marzano tomatoes, fior di latte, fresh basil</div></div><div class="item-price">$14.95</div></div>
+                <div class="menu-item reveal reveal-delay-1"><div><div class="item-name">Quattro Stagioni</div><div class="item-desc">Mushrooms, artichokes, prosciutto cotto, Kalamata olives</div></div><div class="item-price">$19.95</div></div>
+                <div class="menu-item reveal reveal-delay-2"><div><div class="item-name">Diavola</div><div class="item-desc">Spicy Calabrese salami, tomato, mozzarella, chili oil</div></div><div class="item-price">$17.95</div></div>
+                <div class="menu-item reveal reveal-delay-3"><div><div class="item-name">Tartufo Bianco</div><div class="item-desc">White truffle cream, wild mushrooms, fontina, arugula</div></div><div class="item-price">$26.95</div></div>
+            </div>
+
+            <div class="menu-category" id="desserts">
+                <div class="menu-item reveal"><div><div class="item-name">Tiramisu Classico</div><div class="item-desc">Espresso-soaked ladyfingers, mascarpone, Valrhona cocoa</div></div><div class="item-price">$7.95</div></div>
+                <div class="menu-item reveal reveal-delay-1"><div><div class="item-name">Panna Cotta</div><div class="item-desc">Tahitian vanilla cream with seasonal berry compote</div></div><div class="item-price">$6.95</div></div>
+                <div class="menu-item reveal reveal-delay-2"><div><div class="item-name">Affogato</div><div class="item-desc">House-made gelato drowned in fresh double espresso</div></div><div class="item-price">$5.95</div></div>
+                <div class="menu-item reveal reveal-delay-3"><div><div class="item-name">Cannoli Siciliani</div><div class="item-desc">Crispy shells, sweet ricotta, pistachios, dark chocolate</div></div><div class="item-price">$8.95</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials">
+        <div class="section-header reveal">
+            <p class="section-label">Guest Reviews</p>
+            <h2 class="section-title">What Our <em>Guests</em> Say</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">The best Italian food I've had outside of Italy. The carbonara is absolutely divine, and the atmosphere transports you to a cozy Roman trattoria.</p>
+                <p class="testimonial-author">Sarah M. — New York Times Review</p>
+            </div>
+            <div class="testimonial-card reveal reveal-delay-1">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">We've been coming here for anniversaries for fifteen years. Chef Marco always makes us feel like family. The wood-fired pizza is unmatched in the city.</p>
+                <p class="testimonial-author">James & Linda R. — Regulars since 2009</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation -->
+    <section id="reservation" class="reservation">
+        <div class="section-header reveal">
+            <p class="section-label">Join Us</p>
+            <h2 class="section-title">Make a <em>Reservation</em></h2>
+            <div class="section-line" style="background: var(--gold);"></div>
+        </div>
+        <div class="reservation-grid">
+            <div class="reservation-info reveal">
+                <h3>Visit Us</h3>
+                <p>
+                    123 Italian Way<br>
+                    Little Italy District<br>
+                    New York, NY 10013
+                </p>
+                <h3>Hours</h3>
+                <div class="hours-grid">
+                    <span class="day">Mon — Thu</span><span class="time">11:00 AM — 10:00 PM</span>
+                    <span class="day">Fri — Sat</span><span class="time">11:00 AM — 11:00 PM</span>
+                    <span class="day">Sunday</span><span class="time">12:00 PM — 9:00 PM</span>
+                </div>
+                <h3>Contact</h3>
+                <p>
+                    Phone: (555) 123-4567<br>
+                    Email: info@bellavistanyc.com
+                </p>
+            </div>
+            <form class="contact-form reveal reveal-delay-1" id="contactForm">
+                <div class="form-row">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-row">
+                    <input type="tel" name="phone" placeholder="Phone Number">
+                    <input type="date" name="date" required>
+                </div>
+                <div class="form-row">
+                    <select name="time" required>
+                        <option value="" disabled selected>Select Time</option>
+                        <option>5:00 PM</option><option>5:30 PM</option>
+                        <option>6:00 PM</option><option>6:30 PM</option>
+                        <option>7:00 PM</option><option>7:30 PM</option>
+                        <option>8:00 PM</option><option>8:30 PM</option>
+                        <option>9:00 PM</option>
+                    </select>
+                    <select name="guests" required>
+                        <option value="" disabled selected>Number of Guests</option>
+                        <option>1 Guest</option><option>2 Guests</option>
+                        <option>3 Guests</option><option>4 Guests</option>
+                        <option>5 Guests</option><option>6+ Guests</option>
+                    </select>
+                </div>
+                <textarea name="message" rows="4" placeholder="Special requests or dietary requirements..."></textarea>
+                <button type="submit" class="form-submit">Request Reservation</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">Bella Vista<span>Italian Restaurant</span></div>
+                <p>Authentic Italian cuisine in the heart of New York's Little Italy since 1995.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <a href="#home">Home</a>
+                <a href="#about">Our Story</a>
+                <a href="#menu">Menu</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#reservation">Reservations</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">Yelp</a>
+                <a href="#">Google Maps</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Bella Vista Italian Restaurant. All rights reserved.</p>
+            <a href="#">Designed by Max</a>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile menu
+        const toggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        toggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Menu tabs
+        document.querySelectorAll('.menu-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+
+                // Re-trigger animations
+                document.querySelectorAll(`#${tab.dataset.tab} .reveal`).forEach(el => {
+                    el.classList.remove('visible');
+                    setTimeout(() => el.classList.add('visible'), 50);
+                });
+            });
+        });
+
+        // Scroll reveal
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Form
+        document.getElementById('contactForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const name = new FormData(e.target).get('name');
+            alert(`Thank you, ${name}! Your reservation request has been received. We'll confirm within 24 hours.`);
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
